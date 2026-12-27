@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Embeddable Cathodic Protection Calculator Web Component (&lt;cathpro-cp-calculator&gt; via jsDelivr CDN) | CathPro</title>
+  <meta name="description" content="Open-source, zero-dependency Shadow DOM Web Component (<cathpro-cp-calculator>) for embedding Faraday + H.B. Dwight sacrificial anode sizing calculators into corrosion engineering portals, maritime wikis, and EPC internal handbooks via jsDelivr CDN.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/cathpro-embeddable-cp-widget/">
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0b1d33;
+      --navy-2: #153154;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    :where(a, code, pre) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 1.5rem 1rem 1.75rem;
+      border-bottom: 3px solid #38bdf8;
+    }
+    .wrap { max-inline-size: 1240px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.38rem, 2.5vw, 2rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 960px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-inline-start: 4px solid #38bdf8;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .scope-banner a { color: #7dd3fc; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      margin-block: 0.6rem 0.9rem;
+    }
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.65rem;
+      margin-block-end: 1rem;
+    }
+    .ctrl-row select, .ctrl-row button {
+      inline-size: 100%;
+      padding: 0.5rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid #94a3b8;
+      background: #fff;
+      font-weight: 600;
+    }
+    .ctrl-row button {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0284c7;
+      cursor: pointer;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-block-top: 0.9rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.55rem 0.95rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 220px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 180px; }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">Zero-Dependency Shadow DOM Custom Element</span>
+          <span class="chip">jsDelivr Global CDN · MIT / CC-BY-4.0</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro widget links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="./cathpro-cp-widget.js">Raw Widget JS</a>
+          <a href="https://www.cathprocp.com/products.html">Official Catalog</a>
+          <a class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20please%20quote%20our%20CP%20anode%20MTO">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Embeddable Cathodic Protection Sizing Web Component (&lt;cathpro-cp-calculator&gt;)</h1>
+      <p>Drop a dual-criterion Faraday + H.B. Dwight sacrificial anode calculator into any engineering documentation portal, shipyard drydock intranet, pipeline integrity wiki, or technical blog with two lines of HTML via jsDelivr CDN.</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope &amp; Gross-Weight MTO Basis:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) covers the <strong>HYAL Al-Zn-In sacrificial-anode alloy material only</strong>. All widget outputs report finished <strong>Unit Assembly Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <section class="card" aria-labelledby="demoHeading">
+        <h2 id="demoHeading">1. Live Interactive Shadow-DOM Widget Preview</h2>
+        <div class="ctrl-row">
+          <select id="demoMode" aria-label="Select default widget mode">
+            <option value="offshore" selected>mode="offshore" (DNV-RP-B401 HYAL)</option>
+            <option value="pipeline">mode="pipeline" (ASTM B843 M1C Mg)</option>
+            <option value="ship">mode="ship" (IMPA 67 Hull &amp; Ballast)</option>
+            <option value="ac_ribbon">mode="ac_ribbon" (ASTM B418 Type II Ribbon)</option>
+          </select>
+          <select id="demoTheme" aria-label="Select widget theme">
+            <option value="light" selected>theme="light"</option>
+            <option value="dark">theme="dark"</option>
+          </select>
+          <button type="button" id="copySnippetBtn">Copy 2-Line HTML Embed</button>
+        </div>
+
+        <cathpro-cp-calculator id="liveWidget" mode="offshore" theme="light"></cathpro-cp-calculator>
+      </section>
+
+      <section class="card" aria-labelledby="embedHeading">
+        <h2 id="embedHeading">2. 2-Line jsDelivr CDN Embed Code</h2>
+        <p style="font-size:0.88rem;color:#334155">Style-isolated via native Shadow DOM &mdash; zero CSS collisions, zero external libraries, mobile responsive down to 320px:</p>
+        <pre id="snippetBox">&lt;script src="https://cdn.jsdelivr.net/gh/dongdongddd2/cathpro-embeddable-cp-widget@main/cathpro-cp-widget.js" defer&gt;&lt;/script&gt;
+&lt;cathpro-cp-calculator mode="offshore" theme="light"&gt;&lt;/cathpro-cp-calculator&gt;</pre>
+
+        <h3 style="font-size:0.96rem;margin-block-end:0.4rem">Supported Attributes</h3>
+        <ul style="font-size:0.85rem;color:#334155;padding-inline-start:1.2rem">
+          <li><code>mode="offshore"</code> &mdash; Offshore platform jacket, monopile &amp; port pile (<code>CP-AS-183</code> HYAL Al-Zn-In, DNV-RP-B401).</li>
+          <li><code>mode="pipeline"</code> &mdash; Onshore buried pipeline prepackaged <code>75/20/5</code> magnesium (<code>PKG-HP-32D5</code>, ASTM B843 M1C).</li>
+          <li><code>mode="ship"</code> &mdash; Merchant ship hull &amp; ballast tank cadmium-free aluminum (<code>AL16-003</code>, IMPA Chapter 67).</li>
+          <li><code>mode="ac_ribbon"</code> &mdash; Shared HV corridor induced AC mitigation zinc ribbon (<code>ZR-PLS-15.9x22.2</code>, ASTM B418 Type II).</li>
+          <li><code>theme="light" | "dark"</code> &mdash; Matches light technical docs or dark developer portals.</li>
+        </ul>
+
+        <div class="btn-row">
+          <a class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello%20CathPro%20Engineering%2C%20we%20are%20using%20your%20CP%20Web%20Component%20and%20need%20a%20direct%20foundry%20quotation" target="_blank" rel="noopener">Direct Factory Desk (+86 159 7878 1890)</a>
+          <a class="btn btn-dark" href="https://www.cathprocp.com/cathodic-protection-materials-packages.html" target="_blank" rel="noopener">CathPro Engineering Portal</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Open-Source Corrosion Engineering Tools</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Aluminum Anodes</a> ·
+        <a href="https://www.cathprocp.com/prepackaged-magnesium-anodes.html">Magnesium Anodes</a> ·
+        <a href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">Zinc Ribbon</a> ·
+        <a href="https://www.cathprocp.com/products.html">All Products</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./cathpro-cp-widget.js"></script>
+  <script>
+    const w = document.getElementById("liveWidget");
+    const mSel = document.getElementById("demoMode");
+    const tSel = document.getElementById("demoTheme");
+    const box = document.getElementById("snippetBox");
+
+    function sync() {
+      w.setAttribute("mode", mSel.value);
+      w.setAttribute("theme", tSel.value);
+      box.textContent = `<script src="https://cdn.jsdelivr.net/gh/dongdongddd2/cathpro-embeddable-cp-widget@main/cathpro-cp-widget.js" defer><\/script>\n<cathpro-cp-calculator mode="${mSel.value}" theme="${tSel.value}"></cathpro-cp-calculator>`;
+    }
+    mSel.addEventListener("change", sync);
+    tSel.addEventListener("change", sync);
+    document.getElementById("copySnippetBtn").addEventListener("click", (e) => {
+      navigator.clipboard && navigator.clipboard.writeText(box.textContent);
+      e.target.textContent = "Copied Embed Snippet!";
+      setTimeout(() => { e.target.textContent = "Copy 2-Line HTML Embed"; }, 1800);
+    });
+  </script>
+</body>
+</html>

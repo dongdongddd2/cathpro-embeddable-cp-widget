@@ -1,0 +1,7 @@
+# CathPro Embeddable Cathodic Protection Calculator Web Component (<cathpro-cp-calculator>)
+
+- Playground & Documentation: https://dongdongddd2.github.io/cathpro-embeddable-cp-widget/
+- jsDelivr Global CDN Script: https://cdn.jsdelivr.net/gh/dongdongddd2/cathpro-embeddable-cp-widget@main/cathpro-cp-widget.js
+- DNV TAS0000505 Scope: Covers HYAL Al-Zn-In sacrificial-anode alloy material only (https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505).
+- Official Specifications: https://www.cathprocp.com/products.html
+- Direct Factory MTO Desk (WhatsApp): https://wa.me/8615978781890
